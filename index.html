@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Pacifico&display=swap');
+:root{
+  --bg:#141021;
+  --card:rgba(32,25,52,.9);
+  --gold:#f5c77e;
+  --rose:#ff85b3;
+  --ink:#fff7fa;
+  --muted:#dfc8de;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  color:var(--ink);
+  background:radial-gradient(circle at top,#38224a 0%,var(--bg) 58%,#0b0814 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.3;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.wrap{max-width:860px;margin:auto;padding:24px 16px 64px;position:relative;z-index:1}
+.hero{text-align:center;padding:38px 14px 22px}
+.tag{
+  display:inline-block;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(245,199,126,.45);
+  border-radius:99px;
+  padding:6px 18px;
+  color:var(--gold);
+  font-size:13px;
+}
+h1{
+  font-size:clamp(36px,8vw,64px);
+  line-height:1.2;
+  margin:16px 0 6px;
+  color:#fff;
+  text-shadow:0 0 24px rgba(255,133,179,.35);
+}
+.script{
+  font-family:'Pacifico',cursive;
+  direction:ltr;
+  color:var(--gold);
+  font-size:clamp(20px,4vw,28px);
+}
+.card{
+  background:var(--card);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:26px;
+  padding:24px;
+  margin:22px auto;
+  box-shadow:0 16px 40px rgba(0,0,0,.38);
+  max-width:740px;
+}
+h2{color:var(--gold);text-align:center;margin:0 0 16px;font-size:23px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;direction:ltr}
+.box{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(245,199,126,.25);
+  border-radius:16px;
+  padding:14px 6px;
+}
+.num{font-size:clamp(24px,6vw,36px);font-weight:800;color:#fff}
+.lbl{font-size:12px;color:var(--gold);margin-top:2px}
+.center{text-align:center}
+.btn{
+  border:0;
+  border-radius:99px;
+  padding:12px 24px;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  color:#191229;
+  font:800 15px 'Cairo';
+  cursor:pointer;
+  touch-action:manipulation;
+  box-shadow:0 8px 22px rgba(255,133,179,.28);
+}
+.btn:active{transform:scale(.97)}
+.envelope{
+  width:180px;height:118px;
+  margin:14px auto 16px;
+  position:relative;
+  cursor:pointer;
+  background:var(--rose);
+  border-radius:12px;
+  box-shadow:0 10px 26px rgba(255,133,179,.3);
+  touch-action:manipulation;
+}
+.envelope:before{
+  content:"";
+  position:absolute;inset:0;
+  background:#ffa3c7;
+  clip-path:polygon(0 0,50% 58%,100% 0);
+  border-radius:12px;
+  pointer-events:none;
+}
+.envelope:after{
+  content:"♥";
+  position:absolute;top:40px;left:0;right:0;
+  text-align:center;color:#fff;font-size:30px;
+  pointer-events:none;
+}
+.message{
+  display:none;
+  white-space:pre-line;
+  line-height:2.15;
+  font-size:16px;
+  text-align:right;
+  background:rgba(255,255,255,.06);
+  border:1px dashed var(--gold);
+  border-radius:18px;
+  padding:22px;
+  color:#fff;
+}
+.message.show{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.photos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:16px;
+}
+.photo{
+  background:#fff;
+  padding:9px 9px 14px;
+  border-radius:12px;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  transform:rotate(var(--r));
+}
+.photo img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border-radius:8px;
+  display:block;
+  background:#2d2244;
+}
+.footer{text-align:center;color:var(--muted);margin:30px 0 0;font-size:13px}
+.spark{position:fixed;pointer-events:none;animation:rise 4.5s linear forwards;z-index:5}
+@keyframes rise{from{transform:translateY(0) scale(.9);opacity:1}to{transform:translateY(-100vh) scale(1.25);opacity:0}}
+@media(max-width:500px){.card{padding:20px 15px}.message{font-size:15px}.photo img{height:210px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="tag">NEW YEAR • 2027</span>
+    <h1>مارو 🤍</h1>
+    <div class="script">Happy New Year 2027</div>
+  </header>
+
+  <section class="card">
+    <h2>العد التنازلي لـ 2027 ⏳</h2>
+    <div class="timer">
+      <div class="box"><div class="num" id="d">00</div><div class="lbl">DAYS</div></div>
+      <div class="box"><div class="num" id="h">00</div><div class="lbl">HOURS</div></div>
+      <div class="box"><div class="num" id="m">00</div><div class="lbl">MIN</div></div>
+      <div class="box"><div class="num" id="s">00</div><div class="lbl">SEC</div></div>
+    </div>
+    <div class="center" style="margin-top:18px">
+      <button class="btn" id="fireBtn">ألعاب نارية 🎆</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>رسالة ليك 💌</h2>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح الرسالة"></div>
+    <p class="center" style="font-size:13px;color:var(--muted);margin:0 0 12px">اضغط على الظرف عشان تفتح الرسالة</p>
+    <div class="message" id="message">مارو 
+طبعاً مش محتاج راس سنه عشان ابعتلك مسدج زي دي بس كل اللي اقدر اقولهولك ان أنا بحبك اوي اوي ولو عدا ١٠٠ سنه هفضل احبك وبالزات عشان حبك ليا 🙈
+بس مش ببقي طايقاك وقت م تزعلني 
+بص يا سيدي خلاصة السنه 
+كلها كانت مشاكل بلحظات حلوه طبعا مش هنكر 
+بس الوحش كان اكتر اتمني ميحصلش معايا اي حاجه تضايقني تاني ف حياتي 
+
+أنا اتأذيت كتير اوي واتجرحت كتير اوي اوي بس انا هنسي عشانك وان شاء الله ربنا يجبر خاطرنا ونكون ف بيت واحد ونعمل كل حاجه اتفقنا عليها واجيب فرس🫵
+اه هنسمي فرس يعني هنسمي فرس 😂🤍
+خلي دي معاك عشان لو جيه يوم ومكنتش موجوده ف حياتك تفتكر ان بحاول اعمل اي حاجه حتي لو بسيطه عشان احس بفرحتك ❤️
+
+راس السنه الجايه مخيف اوي اوي ي هتكون معايا ي هيكون كل واحد ف مكان اتمني متنسانيش ولا تنسي اللي بينا ف يوم لو بعدنا 💔
+
+كل اللي اعرفه ان بحبك وهفضل احبك ❤️</div>
+  </section>
+
+  <section class="card">
+    <h2>ذكرياتنا 📸</h2>
+    <div class="photos">
+      <div class="photo" style="--r:-2deg"><img src="photo1.jpg" alt="صورة 1"></div>
+      <div class="photo" style="--r:2deg"><img src="photo2.jpg" alt="صورة 2"></div>
+      <div class="photo" style="--r:-1deg"><img src="photo3.jpg" alt="صورة 3"></div>
+    </div>
+  </section>
+
+  <div class="footer">Always yours • 2027 🤍</div>
+</div>
+
+<script>
+const target = new Date('2027-01-01T00:00:00').getTime();
+function tick(){
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('d').textContent = String(d).padStart(2,'0');
+  document.getElementById('h').textContent = String(h).padStart(2,'0');
+  document.getElementById('m').textContent = String(m).padStart(2,'0');
+  document.getElementById('s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+function fireworks(){
+  const icons = ['🎆','✨','🤍','❤️','🎇','💫'];
+  for(let i=0;i<18;i++){
+    const el = document.createElement('div');
+    el.className = 'spark';
+    el.textContent = icons[Math.floor(Math.random()*icons.length)];
+    el.style.left = (Math.random()*94) + 'vw';
+    el.style.bottom = '-24px';
+    el.style.fontSize = (18 + Math.random()*16) + 'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 4600);
+  }
+}
+document.getElementById('fireBtn').addEventListener('click', fireworks);
+
+function openLetter(){
+  const msg = document.getElementById('message');
+  msg.style.display = 'block';
+  msg.classList.add('show');
+  document.getElementById('envelope').style.transform = 'translateY(-5px)';
+  fireworks();
+}
+const env = document.getElementById('envelope');
+env.addEventListener('click', openLetter);
+env.addEventListener('touchend', e => { e.preventDefault(); openLetter(); }, { passive: false });
+env.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLetter(); } });
+</script>
+</body>
+</html>
